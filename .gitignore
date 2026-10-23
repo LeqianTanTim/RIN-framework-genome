@@ -8,3 +8,29 @@ local/
 *.trr
 *.dms
 .rin_tutorial_data/
+
+# Analysis inputs, generated outputs and development checks stay local.
+results/
+outputs/
+checks/
+tests/
+benchmarks/
+experiments/
+.pytest_cache/
+.env
+.env.*
+*.log
+*.tmp
+*.orig
+*.rej
+*.gro
+*.xtc
+# Preserve the previously published, explicitly selected tutorial examples.
+!tutorial/conf/lysozyme.gro
+!tutorial/conf/lysozyme-unfolding.xtc
+!tutorial/conf/thaumatin.gro
+!tutorial/conf/thaumatin-unfolding.xtc
+!tutorial/conf/apoferritin.gro
+!tutorial/conf/apoferritin-unfolding.xtc
+!tutorial/aav8/aav8_vp0_frame334.gro
+!tutorial/aav8/aav8_capsid_frame334.gro

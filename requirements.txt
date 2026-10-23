@@ -1,0 +1,5 @@
+# Core CPU analysis dependencies. Validated versions are listed in README.md.
+numpy
+scipy
+matplotlib
+networkx

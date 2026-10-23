@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RIN · Residue contacts</title>
+<style>
+:root { color-scheme:light; --ink:#262626; --paper:#fff; --muted:#535b63; --line:#d6dce1; --accent:#164b69; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:14px Arial,"Liberation Sans",sans-serif; }
+main { max-width:1500px; margin:auto; padding:22px; }
+h1 { font-size:23px; font-weight:600; margin:0 0 8px; }
+p { line-height:1.6; margin:6px 0; }
+.muted { color:var(--muted); }
+.controls { display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin:18px 0 8px; }
+label { display:flex; flex-direction:column; gap:6px; font-weight:500; }
+input,select,button { font:inherit; min-height:38px; border:1px solid var(--line); border-radius:5px; background:var(--paper); color:var(--ink); padding:8px 10px; }
+input { width:180px; max-width:100%; }
+button { cursor:pointer; }
+button.primary { background:var(--accent); color:white; border-color:var(--accent); }
+button:disabled { cursor:default; opacity:.5; }
+:focus-visible { outline:3px solid #6294bd; outline-offset:2px; }
+.work { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:18px; margin-top:10px; }
+.scene { min-width:0; }
+canvas { display:block; width:100%; height:620px; max-height:75vh; min-height:320px; touch-action:none; cursor:grab; border:1px solid var(--line); border-radius:6px; }
+canvas:active { cursor:grabbing; }
+.row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.toolbar { margin:10px 0; }
+.toolbar label { flex-direction:row; align-items:center; font-weight:400; }
+input[type=checkbox] { width:auto; min-height:0; }
+input[type=range] { width:170px; padding:0; }
+input[type=number] { width:82px; }
+.legend { display:flex; flex-wrap:wrap; gap:8px 14px; padding:10px 0; }
+.key { display:inline-flex; align-items:center; gap:5px; }
+.dot { display:inline-block; width:10px; height:10px; border-radius:50%; }
+aside { min-width:0; border-left:1px solid var(--line); padding-left:16px; }
+h2 { font-size:16px; font-weight:600; margin:8px 0 12px; }
+#details { overflow-wrap:anywhere; white-space:pre-line; line-height:1.7; }
+#neighbors { padding-left:0; list-style:none; }
+#neighbors button { width:100%; text-align:left; margin:3px 0; }
+#status { font-variant-numeric:tabular-nums; }
+#error { color:#a32424; min-height:20px; }
+.note { font-size:13px; color:var(--muted); }
+.hidden-file { max-width:235px; }
+details { margin-top:15px; }
+summary { cursor:pointer; }
+/* Notebook selections come from the Python cell, not a second set of controls. */
+body.code-view #filters,
+body.code-view #display-controls,
+body.code-view #save-view,
+body.code-view #locate-form,
+body.code-view aside > details { display:none; }
+body.code-view #syntax { overflow-wrap:anywhere; }
+@media(max-width:850px) { .work { grid-template-columns:1fr; } aside { border-left:0; border-top:1px solid var(--line); padding:12px 0; } canvas { height:500px; } }
+@media(max-width:480px) { main { padding:12px; } h1 { font-size:20px; } .controls label { flex:1 1 135px; } .controls input,.controls select { width:100%; } canvas { height:400px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>RIN · Residue contacts</h1>
+<p id="provenance" class="muted"></p>
+<form id="filters" class="controls">
+  <label>VP IDs<input id="vps" placeholder="Blank: all VPs" aria-describedby="syntax"></label>
+  <label>Residue IDs / ranges<input id="residues" placeholder="Blank: all residues" aria-describedby="syntax"></label>
+  <label>Contacts<select id="mode"><option value="auto">Auto (one VP: intra)</option><option value="intra">Intra · within VPs</option><option value="inter">Inter · between VPs</option><option value="both">Both</option></select></label>
+  <button type="submit" class="primary">Apply selection</button>
+</form>
+<p id="syntax" class="note">Use lists or ranges, e.g. 0,22 or 204-300; blank means all. Both endpoints must be selected.</p>
+<p id="error" role="alert"></p>
+<div id="display-controls" class="row toolbar">
+  <label for="threshold">Minimum occupancy</label><input id="threshold" type="number" min="0" max="1" step="0.01" value="0">
+  <input id="threshold-range" type="range" min="0" max="1" step="0.01" value="0" aria-label="Occupancy slider">
+  <label><input id="trace" type="checkbox" checked>CA backbone (dashed)</label>
+</div>
+<p id="status" aria-live="polite"></p>
+<div class="work">
+  <section class="scene" aria-label="3D residue network">
+    <canvas id="scene" tabindex="0" role="img" aria-label="3D residue contacts. Drag or use arrow keys to rotate; scroll or use plus/minus to zoom. Use residue lookup for details."></canvas>
+    <div class="row toolbar">
+      <button id="zoom-in" type="button" aria-label="Zoom in">＋ Zoom in</button><button id="zoom-out" type="button" aria-label="Zoom out">− Zoom out</button>
+      <button id="reset" type="button">Reset view</button><button id="save-view" type="button">Save view settings</button>
+    </div>
+    <p class="note">Drag to rotate · Scroll to zoom · Click a node or edge for details · Orthographic view, coordinates in Å</p>
+    <div id="legend" class="legend" aria-label="VP colors"></div>
+    <p class="note">Node colors identify VPs. Thicker edges have higher occupancy; dashed backbone lines are structural context, not contacts.</p>
+  </section>
+  <aside aria-label="Node and contact details">
+    <h2>Residue / contact details</h2>
+    <form id="locate-form"><label>Find residue (VP:residue)<input id="locate" placeholder="e.g. 0:450"></label><button type="submit">Find residue</button></form>
+    <p id="details" aria-live="polite">Click a node or edge to inspect residue identity and contact occupancy.</p>
+    <ul id="neighbors" aria-label="Visible contacts of selected residue"></ul>
+    <details><summary>Load view settings</summary><label>View settings JSON<input id="load-view" class="hidden-file" type="file" accept=".json,application/json"></label></details>
+  </aside>
+</div>
+<p class="note" id="reference-note"></p>
+<p class="note">Display filters leave saved data unchanged. Residues without visible contacts are retained.</p>
+</main>
+<script id="rin-data" type="application/json">__RIN_DATA__</script>
+<script>/*__VIEWER__*/</script>
+</body>
+</html>
