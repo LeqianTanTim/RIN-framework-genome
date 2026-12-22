@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "layer": "np_salt_bridge",
+  "cutoff_A": 6.0,
+  "general_gate_A": 8.0,
+  "negative_atoms": [
+    "O1P",
+    "O2P"
+  ],
+  "positive_sidechain_atoms": {
+    "LYS": [
+      "NZ"
+    ],
+    "ARG": [
+      "NE",
+      "NH1",
+      "NH2"
+    ]
+  },
+  "templates": {
+    "DA": {
+      "P": {
+        "type": "P2",
+        "charge": 1.5
+      },
+      "O1P": {
+        "type": "ON3",
+        "charge": -0.78
+      },
+      "O2P": {
+        "type": "ON3",
+        "charge": -0.78
+      },
+      "O5'": {
+        "type": "ON2",
+        "charge": -0.57
+      }
+    },
+    "DC": {
+      "P": {
+        "type": "P2",
+        "charge": 1.5
+      },
+      "O1P": {
+        "type": "ON3",
+        "charge": -0.78
+      },
+      "O2P": {
+        "type": "ON3",
+        "charge": -0.78
+      },
+      "O5'": {
+        "type": "ON2",
+        "charge": -0.57
+      }
+    },
+    "DG": {
+      "P": {
+        "type": "P2",
+        "charge": 1.5
+      },
+      "O1P": {
+        "type": "ON3",
+        "charge": -0.78
+      },
+      "O2P": {
+        "type": "ON3",
+        "charge": -0.78
+      },
+      "O5'": {
+        "type": "ON2",
+        "charge": -0.57
+      }
+    },
+    "DT": {
+      "P": {
+        "type": "P2",
+        "charge": 1.5
+      },
+      "O1P": {
+        "type": "ON3",
+        "charge": -0.78
+      },
+      "O2P": {
+        "type": "ON3",
+        "charge": -0.78
+      },
+      "O5'": {
+        "type": "ON2",
+        "charge": -0.57
+      }
+    }
+  },
+  "source": "CHARMM36-jul2022 GROMACS na.rtp",
+  "source_sha256": "e1064f0c8f7e7b29b589aa0288c2dc117d4b29917f97a1589f475b8f4339ce63",
+  "missing_phosphate_policy": "Skip only verified phosphate-free 5-prime hydroxyl, not a hardcoded residue identity; malformed or unsupported states fail."
+}

@@ -34,3 +34,12 @@ experiments/
 !tutorial/conf/apoferritin-unfolding.xtc
 !tutorial/aav8/aav8_vp0_frame334.gro
 !tutorial/aav8/aav8_capsid_frame334.gro
+
+# Only the portable genome rule tests belong in version control.
+!genome/tests/
+genome/tests/*
+!genome/tests/test_rules.py
+genome/archive/
+genome/provenance/
+*.tpr
+*.swp

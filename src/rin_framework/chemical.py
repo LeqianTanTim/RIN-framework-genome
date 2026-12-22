@@ -12,15 +12,16 @@ from .contacts import validate_contact_mode
 from .layers import CHEMICAL_LAYERS
 
 DONORS = {
+    'GLUP': {'OE2': ('HE2',)},
     'ARG': {'NE': ('HE',), 'NH1': ('HH11', 'HH12'), 'NH2': ('HH21', 'HH22')},
     'ASN': {'ND2': ('HD21', 'HD22')}, 'CYS': {'SG': ('HG1',)},
     'GLN': {'NE2': ('HE21', 'HE22')}, 'LYS': {'NZ': ('HZ1', 'HZ2', 'HZ3')},
     'SER': {'OG': ('HG1',)}, 'THR': {'OG1': ('HG1',)},
     'TRP': {'NE1': ('HE1',)}, 'TYR': {'OH': ('HH',)},
 }
-ACCEPTORS = {'ASN': ('OD1',), 'ASP': ('OD1', 'OD2'), 'GLN': ('OE1',),
+ACCEPTORS = {'GLUP': ('OE1', 'OE2'), 'ASN': ('OD1',), 'ASP': ('OD1', 'OD2'), 'GLN': ('OE1',),
              'GLU': ('OE1', 'OE2'), 'SER': ('OG',), 'THR': ('OG1',), 'TYR': ('OH',)}
-STANDARD = set('ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split())
+STANDARD = set('ALA ARG ASN ASP CYS GLN GLU GLUP GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split())
 
 
 @dataclass(frozen=True)

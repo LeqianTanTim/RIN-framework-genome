@@ -1,0 +1,52 @@
+{
+  "templates": {
+    "DA": [
+      "N1",
+      "C2",
+      "N3",
+      "C4",
+      "C5",
+      "C6",
+      "N7",
+      "C8",
+      "N9"
+    ],
+    "DG": [
+      "N1",
+      "C2",
+      "N3",
+      "C4",
+      "C5",
+      "C6",
+      "N7",
+      "C8",
+      "N9"
+    ],
+    "DC": [
+      "N1",
+      "C2",
+      "N3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "DT": [
+      "N1",
+      "C2",
+      "N3",
+      "C4",
+      "C5",
+      "C6"
+    ]
+  },
+  "representation": "One aromatic system per nucleotide; fused purine ring atoms counted once",
+  "center": "Unweighted arithmetic mean of ring atom coordinates",
+  "normal": "SVD plane fit using all listed ring atoms",
+  "pi_pi_distance_A": 6.0,
+  "pi_pi_angle_gate": false,
+  "orientation": "Reuse original aromatic.py classification",
+  "missing_required_atom_policy": "Error; never fit a partial ring silently",
+  "source": "CHARMM36-jul2022 GROMACS na.rtp",
+  "source_sha256": "e1064f0c8f7e7b29b589aa0288c2dc117d4b29917f97a1589f475b8f4339ce63",
+  "validation": "Ring atom names checked against CHARMM36-jul2022 na.rtp."
+}

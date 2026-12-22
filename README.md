@@ -13,6 +13,14 @@ The analysis code is version **0.19.0**. Each node is a physical
   Its minimum-heavy-atom `<6 Å` definition is separate from the trajectory workflow's
   CA `≤8 Å` definition. Tutorial provenance remains in [manifest.json](tutorial/manifest.json).
 
+## Optional genome–protein interface workflow
+
+For canonical DNA and protein complexes, see the [genome workflow](genome/README.md)
+and [Jupyter tutorial](tutorial/Genome_Protein_Interface_RIN.ipynb). This optional
+workflow uses MDAnalysis with TPR/GRO and optional XTC inputs. Install
+`requirements-genome.txt` for this workflow. The GRO/DCD instructions below
+apply to the original protein workflow.
+
 ## Included analysis
 
 | Task | Entry points |

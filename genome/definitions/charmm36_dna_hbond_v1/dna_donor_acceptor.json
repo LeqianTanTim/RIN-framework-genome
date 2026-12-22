@@ -1,0 +1,105 @@
+{
+  "version": "1.0",
+  "date": "2026-12-01",
+  "scope": "Canonical DNA, standard protonation and tautomer states; internal nucleotide templates. Terminal modifications require explicit patch selection. Not a production topology validation.",
+  "source_url": "https://www.charmm-gui.org/?doc=open_toppar&filename=top_all36_na.rtf",
+  "source_note": "CHARMM-GUI RTF header updated 2016/8; DONO/ACCE manually checked against GUA/ADE/CYT/THY plus DEOX/DEO5. Local CHARMM36-jul2022 GROMACS RTP independently verifies names, atom types and D-H bonds; RTP does not contain DONO/ACCE declarations.",
+  "templates": {
+    "DA": {
+      "donors": {
+        "N6": [
+          "H61",
+          "H62"
+        ]
+      },
+      "acceptors": [
+        "N1",
+        "N3",
+        "N7",
+        "O1P",
+        "O2P",
+        "O3'",
+        "O4'",
+        "O5'"
+      ]
+    },
+    "DG": {
+      "donors": {
+        "N1": [
+          "H1"
+        ],
+        "N2": [
+          "H21",
+          "H22"
+        ]
+      },
+      "acceptors": [
+        "O6",
+        "N3",
+        "N7",
+        "O1P",
+        "O2P",
+        "O3'",
+        "O4'",
+        "O5'"
+      ]
+    },
+    "DC": {
+      "donors": {
+        "N4": [
+          "H41",
+          "H42"
+        ]
+      },
+      "acceptors": [
+        "O2",
+        "N3",
+        "O1P",
+        "O2P",
+        "O3'",
+        "O4'",
+        "O5'"
+      ]
+    },
+    "DT": {
+      "donors": {
+        "N3": [
+          "H3"
+        ]
+      },
+      "acceptors": [
+        "O2",
+        "O4",
+        "O1P",
+        "O2P",
+        "O3'",
+        "O4'",
+        "O5'"
+      ]
+    }
+  },
+  "terminal_adjustments": {
+    "5TER": {
+      "add_donors": {
+        "O5'": [
+          "H5T"
+        ]
+      },
+      "remove_acceptors": [
+        "O1P",
+        "O2P"
+      ],
+      "note": "5-prime hydroxyl only; P/O1P/O2P removed. O5-prime remains acceptor."
+    },
+    "3TER": {
+      "add_donors": {
+        "O3'": [
+          "H3T"
+        ]
+      },
+      "note": "3-prime hydroxyl only; O3-prime remains acceptor."
+    }
+  },
+  "unsupported_terminal_policy": "Do not silently use internal or hydroxyl templates for other terminal patches; inspect actual topology and define separately.",
+  "geometry": "Not frozen by this file; donor/acceptor membership only."
+}
